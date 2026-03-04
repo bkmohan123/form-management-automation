@@ -63,17 +63,36 @@ import ru.yandex.qatools.ashot.comparison.ImageDiffer;
 
 public class CommonEvents 
 {
-	public WebDriver driver;
+    public WebDriver driver;
 
-	public CommonEvents(WebDriver driver) 
-	{
-		this.driver=driver; 
+    // ⭐ REQUIRED constructor (StartupPage uses this)
+    public CommonEvents(WebDriver driver) 
+    {
+        this.driver = driver;
+    }
+
+    // navigation method
+    public CommonEvents navigateTo(String url) throws Exception 
+    {
+        try
+        {
+            driver.get(url);
+            driver.manage().window().maximize();
+
+            // wait until page loads completely
+            new WebDriverWait(driver, Duration.ofSeconds(15))
+                    .until(webDriver ->
+                            ((JavascriptExecutor) webDriver)
+                                    .executeScript("return document.readyState")
+                                    .equals("complete"));
+        }
+        catch(Exception e)
+        {
+            throw new Exception("Unable to navigate to URL: " + url);
+        }
+
+        return this;
 	}
-
-	public CommonEvents navigateTo(String url) throws Exception {
-		
-		return null;
 		
 	}
 	
-}

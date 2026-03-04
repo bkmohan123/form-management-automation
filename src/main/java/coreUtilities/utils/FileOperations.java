@@ -37,9 +37,81 @@ public class FileOperations
      * @throws Exception
      */
 	public Map<String, String> readExcelPOI(String excelFilePath, String sheetName) throws FilloException
-	{
-//Write your logic here
-	    return null;
-	}
-		
+    {
+        Map<String, String> dataMap = new HashMap<>();
+
+        try
+        {
+            FileInputStream fis = new FileInputStream(excelFilePath);
+            Workbook workbook = new XSSFWorkbook(fis);
+            Sheet sheet = workbook.getSheet(sheetName);
+
+            Iterator<Row> rows = sheet.iterator();
+
+            boolean firstRow = true;
+
+            while(rows.hasNext())
+            {
+                Row row = rows.next();
+
+                Cell keyCell = row.getCell(0);
+                Cell valueCell = row.getCell(1);
+
+                if(keyCell == null || valueCell == null)
+                    continue;
+
+                String key = getCellValue(keyCell).trim();
+                String value = getCellValue(valueCell).trim();
+
+                // Skip header ONLY if header present
+                if(firstRow && key.equalsIgnoreCase("key"))
+                {
+                    firstRow = false;
+                    continue;
+                }
+
+                firstRow = false;
+
+                if(!key.isEmpty())
+                    dataMap.put(key, value);
+            }
+
+            workbook.close();
+            fis.close();
+        }
+        catch(Exception e)
+        {
+            e.printStackTrace();
+        }
+
+        return dataMap;
+    }
+
+    private String getCellValue(Cell cell)
+    {
+        if(cell == null)
+            return "";
+
+        switch(cell.getCellType())
+        {
+            case STRING:
+                return cell.getStringCellValue();
+
+            case NUMERIC:
+                if(DateUtil.isCellDateFormatted(cell))
+                    return cell.getDateCellValue().toString();
+                else
+                    return String.valueOf((long)cell.getNumericCellValue());
+
+            case BOOLEAN:
+                return String.valueOf(cell.getBooleanCellValue());
+
+            case FORMULA:
+                return cell.getCellFormula();
+
+            case BLANK:
+            default:
+                return "";
+        }
+    }
 }

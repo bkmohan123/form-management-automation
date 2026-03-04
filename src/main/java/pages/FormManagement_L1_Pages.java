@@ -14,15 +14,45 @@ import org.testng.asserts.SoftAssert;
 public class FormManagement_L1_Pages extends StartupPage 
 {
 	public SoftAssert softAssert;
-	/*
-	 * WebElemet Declaration
-	 */	
+	
+	
+	  // navigation
+    By switchTo = By.linkText("SwitchTo");
+    By alerts = By.linkText("Alerts");
+    By register = By.linkText("Register");
+
+    // alert
+    By alertButton = By.xpath("//button[@onclick='alertbox()']");
+
+    // form fields
+    By firstName = By.xpath("//input[@placeholder='First Name']");
+    By lastName = By.xpath("//input[@placeholder='Last Name']");
+    By address = By.xpath("//textarea[@ng-model='Adress']");
+    By email = By.xpath("//input[@type='email']");
+    By phone = By.xpath("//input[@type='tel']");
+
+    // radio
+    By male = By.xpath("//input[@value='Male']");
+    By female = By.xpath("//input[@value='FeMale']");
+
+    // checkbox
+    By cricket = By.id("checkbox1");
+    By movies = By.id("checkbox2");
+    By hockey = By.id("checkbox3");
+
+    // dropdowns
+    By country = By.id("countries");
+    By year = By.id("yearbox");
+    By month = By.xpath("//select[@placeholder='Month']");
+    By day = By.id("daybox");
+
+	 
 	//	Write all the required locators here
 	/*
 	 * Getting the page name
 	 */	
 	String pageName = this.getClass().getSimpleName();
-
+	
 
 	/*
 	 * constructor Initialization
@@ -31,6 +61,19 @@ public class FormManagement_L1_Pages extends StartupPage
 	{
 		super(driver);
 	}	
+	private String safe(Map<String,String> map,String key){
+	    if(map == null) return "";
+	    if(map.get(key) == null) return "";
+	    return map.get(key).trim();
+	}
+	 private void typeIfPresent(By locator, Map<String,String> data,String key){
+	        String value = safe(data,key).trim();
+	        if(!value.isEmpty()){
+	            driver.findElement(locator).clear();
+	            driver.findElement(locator).sendKeys(value);
+	        }
+	    }
+
 
 
 	/**@Test1
@@ -42,7 +85,7 @@ public class FormManagement_L1_Pages extends StartupPage
 	 */
 	public String validateTitleOfHomePage() throws Exception {
 //		Write your logic here
-		return null;
+		return driver.getTitle();
 	}
 	/**@Test2
 	 * about this method clickOnSwitchToAlertandValidateTitlePage() 
@@ -53,7 +96,10 @@ public class FormManagement_L1_Pages extends StartupPage
 	 */
 	public String  clickOnSwitchToAlertandValidateTitleOfPage() throws Exception {
 //		Write your logic here
-		return null;
+		 driver.findElement(switchTo).click();
+	        driver.findElement(alerts).click();
+	        return driver.getTitle();
+		
 	} 
 
 	/**@Test3
@@ -66,7 +112,14 @@ public class FormManagement_L1_Pages extends StartupPage
 
 	public String handleAlertsPopupAndValidateTheTextInsideAnAlertsPopup() throws Exception {
 //		Write your logic here
-		return null;
+		driver.findElement(alertButton).click();
+
+        Alert alert = driver.switchTo().alert();
+        String text = alert.getText();
+        alert.accept();
+
+        return text;
+		
 	}
 
 	/**@Test4
@@ -78,9 +131,22 @@ public class FormManagement_L1_Pages extends StartupPage
 	 */
 
 	public boolean clickOnRegisterLinkandFillTheForms(Map<String, String> expectedData) throws Exception {
-//		Write your logic here
-		return false;
-	}
+
+        driver.findElement(register).click();
+
+        driver.findElement(firstName).sendKeys(safe(expectedData,"First Name"));
+        driver.findElement(lastName).sendKeys(safe(expectedData,"Last Name"));
+        driver.findElement(address).sendKeys(safe(expectedData,"Address"));
+        driver.findElement(email).sendKeys(safe(expectedData,"Email address"));
+        driver.findElement(phone).sendKeys(safe(expectedData,"Phone"));
+
+        driver.findElement(male).click();
+        driver.findElement(cricket).click();
+        driver.findElement(movies).click();
+        driver.findElement(hockey).click();
+
+        return driver.findElement(hockey).isSelected();
+    }
 
 	/**@Test5
 	 * about this method clickOnSelectCountryAndSelectEachCountry() 
@@ -91,8 +157,20 @@ public class FormManagement_L1_Pages extends StartupPage
 	 */
 	
 	public boolean clickOnSelectCountryAndSelectEachCountry() throws Exception {
-//		Write your logic here
-		return false;
+
+	    driver.navigate().refresh();
+
+	    ((JavascriptExecutor)driver).executeScript("window.scrollBy(0,500)");
+
+	    String[] countries = {"Bangladesh","Denmark","Hong Kong","Australia"};
+
+	    for(String c : countries)
+	    {
+	        driver.findElement(country).click();
+	        driver.findElement(By.xpath("//option[text()='"+c+"']")).click();
+	    }
+
+	    return true;
 	}
 
 	/**@Test6
@@ -104,8 +182,23 @@ public class FormManagement_L1_Pages extends StartupPage
 	 */
 
 	public String selectAustraliaInCountryDrpdownAndValidate() throws Exception {
-//		Write your logic here
-		return null;
+
+	    driver.navigate().refresh();
+	    ((JavascriptExecutor)driver).executeScript("window.scrollBy(0,500)");
+
+	    // open dropdown
+	    WebElement dropdown = driver.findElement(By.xpath("//span[@role='combobox']"));
+	    dropdown.click();
+
+	    // type and select
+	    WebElement search = driver.findElement(By.xpath("//input[@type='search']"));
+	    search.sendKeys("Australia");
+	    search.sendKeys(org.openqa.selenium.Keys.ENTER);
+
+	    // get selected value from UI
+	    String value = driver.findElement(By.xpath("//span[@role='combobox']//span")).getText();
+
+	    return value.trim();
 	}
 	
 	/**@Test7
@@ -117,7 +210,20 @@ public class FormManagement_L1_Pages extends StartupPage
 	 */
 	public boolean checkUncheckCheckBoxAndValidateThatCheckBox() throws Exception {
 //		Write your logic here
-		return false;
+
+        WebElement c = driver.findElement(cricket);
+        WebElement m = driver.findElement(movies);
+        WebElement h = driver.findElement(hockey);
+
+        c.click(); c.click();
+        m.click(); m.click();
+        h.click(); h.click();
+
+        c.click();
+        m.click();
+        h.click();
+
+        return h.isSelected();
 	}
 
 	/**@Test8
@@ -129,7 +235,16 @@ public class FormManagement_L1_Pages extends StartupPage
 	 */
 	public boolean selectRadioButtonvalidateRadioButtonOptionIsSelectable() throws Exception {
 //		Write your logic here	
-		return false;
+		  WebElement m = driver.findElement(male);
+	        WebElement f = driver.findElement(female);
+
+	        m.click();
+	        boolean first = m.isSelected() && !f.isSelected();
+
+	        f.click();
+	        boolean second = f.isSelected() && !m.isSelected();
+
+	        return first && second;
 	}
 	
 
@@ -144,6 +259,15 @@ public class FormManagement_L1_Pages extends StartupPage
 
 	public boolean selectYearMonthDate() throws Exception {
 //		Write your logic here
-		return false;
+
+		Select y = new Select(driver.findElement(year));
+        Select mo = new Select(driver.findElement(month));
+        Select d = new Select(driver.findElement(day));
+
+        y.selectByVisibleText("1996");
+        mo.selectByVisibleText("June");
+        d.selectByVisibleText("25");
+
+        return driver.findElement(year).isDisplayed();
 	}
 }

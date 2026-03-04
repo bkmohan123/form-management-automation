@@ -1,0 +1,80 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<testng-results ignored="0" total="9" passed="9" failed="0" skipped="0">
+  <reporter-output>
+  </reporter-output>
+  <suite started-at="2026-03-04T16:03:42 IST" name="Suite" finished-at="2026-03-04T16:04:15 IST" duration-ms="33084">
+    <groups>
+      <group name="sanity">
+        <method signature="FormManagement_L1_TestCases.DemoRegisterAutomation()[pri:1, instance:testcases.FormManagement_L1_TestCases@4c36250e]" name="DemoRegisterAutomation" class="testcases.FormManagement_L1_TestCases"/>
+        <method signature="FormManagement_L1_TestCases.clickOnSwitchToAlertAndValidateTitleOfPage()[pri:2, instance:testcases.FormManagement_L1_TestCases@4c36250e]" name="clickOnSwitchToAlertAndValidateTitleOfPage" class="testcases.FormManagement_L1_TestCases"/>
+        <method signature="FormManagement_L1_TestCases.handleAlertsPopupAndValidateTheTextInsideAnAlertsPopup()[pri:3, instance:testcases.FormManagement_L1_TestCases@4c36250e]" name="handleAlertsPopupAndValidateTheTextInsideAnAlertsPopup" class="testcases.FormManagement_L1_TestCases"/>
+        <method signature="FormManagement_L1_TestCases.clickOnRegisterLinkAndFillTheForms()[pri:4, instance:testcases.FormManagement_L1_TestCases@4c36250e]" name="clickOnRegisterLinkAndFillTheForms" class="testcases.FormManagement_L1_TestCases"/>
+        <method signature="FormManagement_L1_TestCases.clickOnCountryDropDownAndSelectEachCountryOptionsOneByOne()[pri:5, instance:testcases.FormManagement_L1_TestCases@4c36250e]" name="clickOnCountryDropDownAndSelectEachCountryOptionsOneByOne" class="testcases.FormManagement_L1_TestCases"/>
+        <method signature="FormManagement_L1_TestCases.clickOnCountryDropDownAndValidateEachCountryOptionsIsSelectableOneByOneFromDropdown()[pri:6, instance:testcases.FormManagement_L1_TestCases@4c36250e]" name="clickOnCountryDropDownAndValidateEachCountryOptionsIsSelectableOneByOneFromDropdown" class="testcases.FormManagement_L1_TestCases"/>
+        <method signature="FormManagement_L1_TestCases.checkAndUncheckEachCheckBoxAndValidateThatCheckBox()[pri:7, instance:testcases.FormManagement_L1_TestCases@4c36250e]" name="checkAndUncheckEachCheckBoxAndValidateThatCheckBox" class="testcases.FormManagement_L1_TestCases"/>
+        <method signature="FormManagement_L1_TestCases.selectEachRadioOptionsForGenderValidateThatOnlyOneRadioButtonShouldBeSelect()[pri:8, instance:testcases.FormManagement_L1_TestCases@4c36250e]" name="selectEachRadioOptionsForGenderValidateThatOnlyOneRadioButtonShouldBeSelect" class="testcases.FormManagement_L1_TestCases"/>
+        <method signature="FormManagement_L1_TestCases.selectMonthYearDateInDropdown()[pri:9, instance:testcases.FormManagement_L1_TestCases@4c36250e]" name="selectMonthYearDateInDropdown" class="testcases.FormManagement_L1_TestCases"/>
+      </group> <!-- sanity -->
+    </groups>
+    <test started-at="2026-03-04T16:03:42 IST" name="Test" finished-at="2026-03-04T16:04:15 IST" duration-ms="33084">
+      <class name="testcases.FormManagement_L1_TestCases">
+        <test-method is-config="true" signature="initBrowser(java.lang.String,java.lang.String)[pri:0, instance:testcases.FormManagement_L1_TestCases@4c36250e]" started-at="2026-03-04T16:03:42 IST" name="initBrowser" finished-at="2026-03-04T16:03:52 IST" duration-ms="10339" status="PASS">
+          <params>
+            <param index="0">
+              <value>
+                <![CDATA[chrome]]>
+              </value>
+            </param>
+            <param index="1">
+              <value>
+                <![CDATA[dev]]>
+              </value>
+            </param>
+          </params>
+          <reporter-output>
+          </reporter-output>
+        </test-method> <!-- initBrowser -->
+        <test-method signature="DemoRegisterAutomation()[pri:1, instance:testcases.FormManagement_L1_TestCases@4c36250e]" started-at="2026-03-04T16:03:52 IST" name="DemoRegisterAutomation" description="Navigate to the URL and Validate the Home Page" finished-at="2026-03-04T16:03:53 IST" duration-ms="280" status="PASS">
+          <reporter-output>
+          </reporter-output>
+        </test-method> <!-- DemoRegisterAutomation -->
+        <test-method signature="clickOnSwitchToAlertAndValidateTitleOfPage()[pri:2, instance:testcases.FormManagement_L1_TestCases@4c36250e]" started-at="2026-03-04T16:03:53 IST" name="clickOnSwitchToAlertAndValidateTitleOfPage" description="Click SwitchTo  Alert Link. and Validate if control is navigated to new page" finished-at="2026-03-04T16:03:57 IST" duration-ms="4144" status="PASS">
+          <reporter-output>
+          </reporter-output>
+        </test-method> <!-- clickOnSwitchToAlertAndValidateTitleOfPage -->
+        <test-method signature="handleAlertsPopupAndValidateTheTextInsideAnAlertsPopup()[pri:3, instance:testcases.FormManagement_L1_TestCases@4c36250e]" started-at="2026-03-04T16:03:57 IST" name="handleAlertsPopupAndValidateTheTextInsideAnAlertsPopup" description="Click on button to display the alert box and Validate if alert popup is shown." finished-at="2026-03-04T16:03:58 IST" duration-ms="1318" status="PASS">
+          <reporter-output>
+          </reporter-output>
+        </test-method> <!-- handleAlertsPopupAndValidateTheTextInsideAnAlertsPopup -->
+        <test-method signature="clickOnRegisterLinkAndFillTheForms()[pri:4, instance:testcases.FormManagement_L1_TestCases@4c36250e]" started-at="2026-03-04T16:03:58 IST" name="clickOnRegisterLinkAndFillTheForms" description="Click on Register menu option to navigate to Register page. and  Fill the form with data provided in excel sheet." finished-at="2026-03-04T16:04:02 IST" duration-ms="4290" status="PASS">
+          <reporter-output>
+          </reporter-output>
+        </test-method> <!-- clickOnRegisterLinkAndFillTheForms -->
+        <test-method signature="clickOnCountryDropDownAndSelectEachCountryOptionsOneByOne()[pri:5, instance:testcases.FormManagement_L1_TestCases@4c36250e]" started-at="2026-03-04T16:04:02 IST" name="clickOnCountryDropDownAndSelectEachCountryOptionsOneByOne" description="Click on the country dropdown and Select each country option one by one." finished-at="2026-03-04T16:04:08 IST" duration-ms="5476" status="PASS">
+          <reporter-output>
+          </reporter-output>
+        </test-method> <!-- clickOnCountryDropDownAndSelectEachCountryOptionsOneByOne -->
+        <test-method signature="clickOnCountryDropDownAndValidateEachCountryOptionsIsSelectableOneByOneFromDropdown()[pri:6, instance:testcases.FormManagement_L1_TestCases@4c36250e]" started-at="2026-03-04T16:04:08 IST" name="clickOnCountryDropDownAndValidateEachCountryOptionsIsSelectableOneByOneFromDropdown" description="Click on the country dropdown and Validate if each country option is selectable from the dropdown." finished-at="2026-03-04T16:04:12 IST" duration-ms="3830" status="PASS">
+          <reporter-output>
+          </reporter-output>
+        </test-method> <!-- clickOnCountryDropDownAndValidateEachCountryOptionsIsSelectableOneByOneFromDropdown -->
+        <test-method signature="checkAndUncheckEachCheckBoxAndValidateThatCheckBox()[pri:7, instance:testcases.FormManagement_L1_TestCases@4c36250e]" started-at="2026-03-04T16:04:12 IST" name="checkAndUncheckEachCheckBoxAndValidateThatCheckBox" description=" Check and uncheck each hobby checkbox and Validate that the checkboxes are responding correctly to user interaction, allowing selection and deselection." finished-at="2026-03-04T16:04:13 IST" duration-ms="1187" status="PASS">
+          <reporter-output>
+          </reporter-output>
+        </test-method> <!-- checkAndUncheckEachCheckBoxAndValidateThatCheckBox -->
+        <test-method signature="selectEachRadioOptionsForGenderValidateThatOnlyOneRadioButtonShouldBeSelect()[pri:8, instance:testcases.FormManagement_L1_TestCases@4c36250e]" started-at="2026-03-04T16:04:13 IST" name="selectEachRadioOptionsForGenderValidateThatOnlyOneRadioButtonShouldBeSelect" description="Select each radio button option for gender and Validate that only one radio button option should be selectable at a time." finished-at="2026-03-04T16:04:13 IST" duration-ms="530" status="PASS">
+          <reporter-output>
+          </reporter-output>
+        </test-method> <!-- selectEachRadioOptionsForGenderValidateThatOnlyOneRadioButtonShouldBeSelect -->
+        <test-method signature="selectMonthYearDateInDropdown()[pri:9, instance:testcases.FormManagement_L1_TestCases@4c36250e]" started-at="2026-03-04T16:04:13 IST" name="selectMonthYearDateInDropdown" description="Select different dates from the Date Of Birth fields" finished-at="2026-03-04T16:04:14 IST" duration-ms="702" status="PASS">
+          <reporter-output>
+          </reporter-output>
+        </test-method> <!-- selectMonthYearDateInDropdown -->
+        <test-method is-config="true" signature="tearDown()[pri:0, instance:testcases.FormManagement_L1_TestCases@4c36250e]" started-at="2026-03-04T16:04:14 IST" name="tearDown" finished-at="2026-03-04T16:04:15 IST" duration-ms="863" status="PASS">
+          <reporter-output>
+          </reporter-output>
+        </test-method> <!-- tearDown -->
+      </class> <!-- testcases.FormManagement_L1_TestCases -->
+    </test> <!-- Test -->
+  </suite> <!-- Suite -->
+</testng-results>
